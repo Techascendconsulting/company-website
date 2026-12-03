@@ -1,19 +1,69 @@
-# Tech Ascend Consulting
+# React + TypeScript + Vite
 
-This React and Vite website introduces Tech Ascend Consultancy Limited and its two business arms. The landing page contains the professional development, BA WorkXP, business consulting, company, reviews and contact sections. Each section has a linkable address.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Local development
+Currently, two official plugins are available:
 
-```sh
-npm ci
-npm run dev
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default tseslint.config([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      ...tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      ...tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      ...tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
 
-Run `npm run lint` to check the code and `npm run build` to generate the static site in `dist/`. Run `npm run preview` to check the production build locally.
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-## Launch content
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-- **Enquiries.** Professional and business enquiry buttons open separate prefilled email subjects at `info@techascend.co.uk`. Confirm the monitored recipient and who handles each enquiry type. If on-site lead capture is needed, confirm the destination and data-handling requirements before wiring up a submission service.
-- **Reviews.** The Reviews section reserves space for verified material. Supply the official Trustpilot profile and any approved, consented video testimonials before publishing reviews.
-- **Company details.** Confirm the approved wordmark, any company registration details and public credentials to add to the company section.
-- **Images.** The hero uses an original generated illustration of a workplace discussion in photographic style. The optional `photos` entries in `src/App.tsx` support images for For Professionals, BA WorkXP, For Businesses and company credibility. Put approved images in `public/images/` and set the matching entry with a filename and alt text. Each configured placement uses the same responsive component and loads on demand.
+export default tseslint.config([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
